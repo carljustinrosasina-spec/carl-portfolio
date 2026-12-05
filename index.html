@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carl Justin Ocon | Portfolio</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="#home" class="logo">Carl Justin Ocon</a>
+
+    <div class="nav-controls">
+      <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark or light mode">
+        Light Mode
+      </button>
+      <button id="menu-toggle" class="menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        ☰
+      </button>
+    </div>
+
+    <nav id="nav-links" class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects & Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME SECTION -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <p class="greeting">Hello, I'm</p>
+        <h1>Carl Justin Ocon</h1>
+        <p class="subtitle">
+          BS Information Technology Student at Caraga State University building responsive web applications, database systems, and computer vision prototypes.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn primary">View Projects</a>
+          <a href="#contact" class="btn secondary">Contact Me</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="images/piktsur.jpg" alt="Portrait photo of Carl Justin Ocon" />
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section">
+      <h2>About Me</h2>
+      <p>
+        I am a BSIT student in the College of Computing and Information Sciences (CCIS) at Caraga State University. I focus on full-stack web development, relational database design, and practical software engineering using clean, maintainable code.
+      </p>
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>Education</h3>
+          <p>Bachelor of Science in Information Technology — Caraga State University</p>
+        </div>
+        <div class="about-card">
+          <h3>Focus Areas</h3>
+          <p>Frontend Web Design, Backend APIs, Relational Databases, and Computer Vision</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS & SKILLS SECTION -->
+    <section id="projects" class="section">
+      <h2>Projects & Skills</h2>
+
+      <div class="skills" aria-label="Technical skills">
+        <span>HTML5</span>
+        <span>CSS3</span>
+        <span>JavaScript</span>
+        <span>MySQL</span>
+        <span>Python / OpenCV</span>
+        <span>C Programming</span>
+        <span>Git & GitHub</span>
+      </div>
+
+      <div class="project-grid">
+        <article class="card">
+          <img src="images/project1.jpg" alt="Screenshot of Library Management System web interface" class="card-img" />
+          <div class="card-body">
+            <h3>Library Management System</h3>
+            <p>
+              A full-stack web application integrated with a MySQL database for tracking book inventory, borrower records, and return schedules.
+            </p>
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="card-link">View Repository →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/project2.jpg" alt="Screenshot of Drowsiness Detector prototype" class="card-img" />
+          <div class="card-body">
+            <h3>Driver Drowsiness Detector</h3>
+            <p>
+              A web-based safety prototype using Haar Cascade Classifiers and facial landmark detection to compute Eye Aspect Ratio (EAR) alerts.
+            </p>
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="card-link">View Repository →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/project3.jpg" alt="Screenshot of Harvest Logbook backend system" class="card-img" />
+          <div class="card-body">
+            <h3>Harvest Logbook System</h3>
+            <p>
+              A structured web platform modeled with normalized entity-relationship schemas to record and monitor agricultural harvest data.
+            </p>
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="card-link">View Repository →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <p>GMAIL:Carl justinrosasina@gmail.com</p>
+      <p>CONTACT #:091234567</p>
+
+      <div class="contact-wrapper">
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your full name" required />
+          </div>
