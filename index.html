@@ -3,74 +3,63 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Personal portfolio website of Carl Justin Ocon - BS Information Technology Student at Caraga State University." />
+  <meta name="description" content="Personal portfolio website of Carl Justin Ocon BSIT Student" />
   <title>Carl Justin Ocon | Portfolio</title>
   <link rel="stylesheet" href="css/style.css" />
-  <script src="js/script.js" defer></script>
 </head>
 <body>
   <header class="navbar">
     <a href="#home" class="logo">Carl Justin Ocon</a>
-
-    <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
-      &#9776;
-    </button>
-
-    <nav id="nav-links" class="nav-links" aria-label="Primary Navigation">
+    <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav id="nav-links" class="nav-links">
       <a href="#home">Home</a>
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch between light and dark mode">
-        Light Mode
-      </button>
+      <button id="theme-toggle" class="theme-toggle" type="button">Light Mode</button>
     </nav>
   </header>
 
   <main>
-    <section id="home" class="hero section">
-      <div class="hero-content">
-        <p class="eyebrow">Portfolio</p>
-        <h1>Carl Justin Ocon</h1>
+    <section id="home" class="section hero">
+      <div>
+        <p class="eyebrow">BSIT • Caraga State University</p>
+        <h1>Hi, I'm Carl Justin Ocon</h1>
         <p class="subtitle">
-          BS Information Technology Student at Caraga State University building responsive web applications, database systems, and computer vision projects.
+          BS Information Technology student at Caraga State University building responsive web applications, relational database systems, and computer vision tools.
         </p>
         <div class="hero-actions">
           <a href="#projects" class="btn primary">View Projects</a>
           <a href="#contact" class="btn secondary">Contact Me</a>
         </div>
       </div>
-
       <div class="hero-image">
-        <img src="images/shiii.jpg" alt="Portrait photo of Carl Justin Ocon" />
+        <img src="images/shiii.jpg" alt="Portrait of Carl Justin Ocon" />
       </div>
     </section>
 
     <section id="about" class="section">
       <h2>About Me</h2>
-      <p>
-        I am a BSIT student in the College of Computing and Information Sciences (CCIS) at Caraga State University. I focus on full-stack web development, relational databases, and practical software solutions.
+      <p class="subtitle">
+        Focused on clean front-end engineering, structured database design, and practical software solutions.
       </p>
-
       <div class="about-grid">
         <div class="about-card">
           <h3>Education</h3>
-          <p>Bachelor of Science in Information Technology – Caraga State University (CCIS)</p>
+          <p>Bachelor of Science in Information Technology (BSIT), College of Computing and Information Sciences (CCIS), Caraga State University.</p>
         </div>
-
         <div class="about-card">
-          <h3>Web &amp; UI</h3>
-          <p>HTML5, CSS3, Responsive Layouts, Light/Dark Theme UI, and Vanilla JavaScript</p>
+          <h3>Web & Database</h3>
+          <p>HTML5, CSS3, Vanilla JavaScript, MySQL, Entity-Relationship modeling, Git, GitHub, and continuous deployment with Vercel.</p>
         </div>
-
         <div class="about-card">
-          <h3>Databases &amp; Tools</h3>
-          <p>MySQL, Git, GitHub, VS Code, Google Colab, and Vercel Deployment</p>
+          <h3>Computer Vision & C</h3>
+          <p>Python with OpenCV (cv2), Haar Cascades, Eye Aspect Ratio (EAR) drowsiness detection, and C programming.</p>
         </div>
       </div>
     </section>
 
-   <section id="projects" class="section">
+    <section id="projects" class="section">
       <h2>Projects</h2>
       <div class="about-grid">
         <div class="about-card">
@@ -86,7 +75,7 @@
         </div>
 
         <div class="about-card">
-          <img class="project-img" src="images/cardo.jpg" alt="Personal Portfolio website screenshot" />
+          <img class="project-img" src="images/portfolio.png" alt="Personal Portfolio website screenshot" />
           <h3>Personal Portfolio</h3>
           <p>Responsive personal portfolio website built with semantic HTML5, CSS3, and JavaScript, version-controlled on GitHub and deployed on Vercel.</p>
         </div>
@@ -95,32 +84,37 @@
 
     <section id="contact" class="section">
       <h2>Contact Me</h2>
-      <p>Feel free to reach out regarding web development projects, academic collaborations, or internships.</p>
-
-      <form id="contact-form" class="contact-form" novalidate>
+      <p class="subtitle">Send a message directly using the form below.</p>
+      <form id="contact-form" class="contact-form" action="https://formspree.io/f/your-form-id" method="POST">
         <div class="form-group">
           <label for="name">Name</label>
-          <input id="name" name="name" type="text" placeholder="Your name" required />
+          <input id="name" name="name" type="text" required placeholder="Your name" />
         </div>
-
         <div class="form-group">
           <label for="email">Email</label>
-          <input id="email" name="email" type="email" placeholder="your.email@example.com" required />
+          <input id="email" name="email" type="email" required placeholder="you@example.com" />
         </div>
-
         <div class="form-group">
           <label for="message">Message</label>
-          <textarea id="message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+          <textarea id="message" name="message" rows="4" required placeholder="Write your message..."></textarea>
         </div>
-
         <button type="submit" class="btn primary">Send Message</button>
-        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        <p id="form-status" class="form-status" aria-live="polite"></p>
       </form>
     </section>
   </main>
 
   <footer class="footer">
-    <p>&copy; 2026 Carl Justin Ocon. All rights reserved.</p>
+    <p>© 2026 Carl Justin Ocon. All rights reserved.</p>
   </footer>
+
+  <!-- Project Screenshot Lightbox -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Enlarged project screenshot">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close image preview">×</button>
+    <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+  </div>
+
+  <script src="js/script.js"></script>
 </body>
 </html>

@@ -1,28 +1,29 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // Theme Toggle with localStorage
   const themeToggle = document.getElementById("theme-toggle");
-  const menuToggle = document.getElementById("menu-toggle");
-  const navLinks = document.getElementById("nav-links");
-  const contactForm = document.getElementById("contact-form");
-  const formStatus = document.getElementById("form-status");
-
-  // Load saved theme preference
   const savedTheme = localStorage.getItem("theme");
-  if (savedTheme === "light") {
-    document.body.classList.add("light-mode");
-    if (themeToggle) themeToggle.textContent = "Dark Mode";
-  }
 
-  // Dark / Light Mode Toggle
+  const applyTheme = (isLight) => {
+    document.body.classList.toggle("light-mode", isLight);
+    if (themeToggle) {
+      themeToggle.textContent = isLight ? "Dark Mode" : "Light Mode";
+    }
+  };
+
+  applyTheme(savedTheme === "light");
+
   if (themeToggle) {
     themeToggle.addEventListener("click", () => {
-      document.body.classList.toggle("light-mode");
-      const isLight = document.body.classList.contains("light-mode");
-      themeToggle.textContent = isLight ? "Dark Mode" : "Light Mode";
-      localStorage.setItem("theme", isLight ? "light" : "dark");
+      const isLightNow = !document.body.classList.contains("light-mode");
+      applyTheme(isLightNow);
+      localStorage.setItem("theme", isLightNow ? "light" : "dark");
     });
   }
 
-  // Mobile Menu Toggle
+  // Mobile Navigation Menu Toggle
+  const menuToggle = document.getElementById("menu-toggle");
+  const navLinks = document.getElementById("nav-links");
+
   if (menuToggle && navLinks) {
     menuToggle.addEventListener("click", () => {
       const isOpen = navLinks.classList.toggle("active");
@@ -37,21 +38,82 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Contact Form Validation
+  // Contact Form Validation & Submission
+  const contactForm = document.getElementById("contact-form");
+  const formStatus = document.getElementById("form-status");
+
   if (contactForm && formStatus) {
-    contactForm.addEventListener("submit", (e) => {
+    contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const name = document.getElementById("name").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const message = document.getElementById("message").value.trim();
+
+      const name = contactForm.name.value.trim();
+      const email = contactForm.email.value.trim();
+      const message = contactForm.message.value.trim();
 
       if (!name || !email || !message) {
-        formStatus.textContent = "Please fill in all fields before sending.";
+        formStatus.textContent = "Please fill in all fields before submitting.";
         return;
       }
 
-      formStatus.textContent = "Thank you! Your message has been validated.";
-      contactForm.reset();
+      try {
+        const response = await fetch(contactForm.action, {
+          method: contactForm.method || "POST",
+          body: new FormData(contactForm),
+          headers: { Accept: "application/json" },
+        });
+
+        if (response.ok) {
+          formStatus.textContent = "Message sent successfully!";
+          contactForm.reset();
+        } else {
+          formStatus.textContent = "There was a problem sending your message. Please try again.";
+        }
+      } catch (err) {
+        formStatus.textContent = "Network error while sending message.";
+      }
     });
   }
+
+  // Project Screenshot Lightbox
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxCaption = document.getElementById("lightbox-caption");
+  const lightboxClose = document.getElementById("lightbox-close");
+  const projectImages = document.querySelectorAll(".project-img");
+
+  const closeLightbox = () => {
+    if (!lightbox || !lightboxImg) return;
+    lightbox.classList.remove("open");
+    lightbox.setAttribute("aria-hidden", "true");
+    lightboxImg.src = "";
+  };
+
+  projectImages.forEach((img) => {
+    img.addEventListener("click", () => {
+      if (!lightbox || !lightboxImg || !lightboxCaption) return;
+      lightboxImg.src = img.currentSrc || img.src;
+      lightboxImg.alt = img.alt;
+      lightboxCaption.textContent = img.alt;
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+    });
+  });
+
+  if (lightboxClose) {
+    lightboxClose.addEventListener("click", closeLightbox);
+  }
+
+  if (lightbox) {
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) {
+        closeLightbox();
+      }
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && lightbox && lightbox.classList.contains("open")) {
+      closeLightbox();
+    }
+  });
 });
