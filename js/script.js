@@ -24,9 +24,11 @@ if (menuToggle && navLinksContainer) {
 }
 
 const themeToggle = document.getElementById("theme-toggle");
+
 if (themeToggle) {
   themeToggle.addEventListener("click", () => {
-    const isLight = document.body.classList.toggle("light-theme");
+    document.body.classList.toggle("light-mode");
+    const isLight = document.body.classList.contains("light-mode");
     themeToggle.textContent = isLight ? "Dark Mode" : "Light Mode";
   });
 }

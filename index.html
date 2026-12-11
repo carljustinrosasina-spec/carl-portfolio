@@ -1,129 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Personal portfolio website of Carl Justin Ocon - BSIT Student">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio website of Carl Justin Ocon - BS Information Technology Student at Caraga State University." />
   <title>Carl Justin Ocon | Portfolio</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/script.js" defer></script>
 </head>
 <body>
   <header class="navbar">
     <a href="#home" class="logo">Carl Justin Ocon</a>
 
-    <div class="nav-controls">
-      <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark or light mode">
-        Light Mode
-      </button>
-      <button id="menu-toggle" class="menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
-        ☰
-      </button>
-    </div>
+    <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+      &#9776;
+    </button>
 
-    <nav id="nav-links" class="nav-links">
+    <nav id="nav-links" class="nav-links" aria-label="Primary Navigation">
       <a href="#home">Home</a>
       <a href="#about">About</a>
-      <a href="#projects">Projects & Skills</a>
+      <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch between light and dark mode">
+        Light Mode
+      </button>
     </nav>
   </header>
 
   <main>
-    <!-- HOME SECTION -->
-    <section id="home" class="hero">
+    <section id="home" class="hero section">
       <div class="hero-content">
-        <p class="greeting">Hello, I'm</p>
+        <p class="eyebrow">Portfolio</p>
         <h1>Carl Justin Ocon</h1>
         <p class="subtitle">
-          BS Information Technology Student at Caraga State University building responsive web applications, database systems, and computer vision prototypes.
+          BS Information Technology Student at Caraga State University building responsive web applications, database systems, and computer vision projects.
         </p>
         <div class="hero-actions">
           <a href="#projects" class="btn primary">View Projects</a>
           <a href="#contact" class="btn secondary">Contact Me</a>
         </div>
       </div>
+
       <div class="hero-image">
         <img src="images/shiii.jpg" alt="Portrait photo of Carl Justin Ocon" />
       </div>
     </section>
 
-    <!-- ABOUT SECTION -->
     <section id="about" class="section">
       <h2>About Me</h2>
       <p>
-        I am a BSIT student in the College of Computing and Information Sciences (CCIS) at Caraga State University. I focus on full-stack web development, relational database design, and practical software engineering using clean, maintainable code.
+        I am a BSIT student in the College of Computing and Information Sciences (CCIS) at Caraga State University. I focus on full-stack web development, relational databases, and practical software solutions.
       </p>
+
       <div class="about-grid">
         <div class="about-card">
           <h3>Education</h3>
-          <p>Bachelor of Science in Information Technology — Caraga State University</p>
+          <p>Bachelor of Science in Information Technology – Caraga State University (CCIS)</p>
         </div>
+
         <div class="about-card">
-          <h3>Focus Areas</h3>
-          <p>Frontend Web Design, Backend APIs, Relational Databases, and Computer Vision</p>
+          <h3>Web &amp; UI</h3>
+          <p>HTML5, CSS3, Responsive Layouts, Light/Dark Theme UI, and Vanilla JavaScript</p>
+        </div>
+
+        <div class="about-card">
+          <h3>Databases &amp; Tools</h3>
+          <p>MySQL, Git, GitHub, VS Code, Google Colab, and Vercel Deployment</p>
         </div>
       </div>
     </section>
 
-    <!-- PROJECTS & SKILLS SECTION -->
     <section id="projects" class="section">
-      <h2>Projects & Skills</h2>
+      <h2>Projects</h2>
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>Harvest Logbook</h3>
+          <p>Group web application project featuring an Entity-Relationship Diagram (ERD) and MySQL relational database backend for tracking harvest records.</p>
+        </div>
 
-      <div class="skills" aria-label="Technical skills">
-        <span>HTML5</span>
-        <span>CSS3</span>
-        <span>JavaScript</span>
-        <span>MySQL</span>
-        <span>Python / OpenCV</span>
-        <span>C Programming</span>
-        <span>Git & GitHub</span>
-      </div>
+        <div class="about-card">
+          <h3>Driver Drowsiness Detector</h3>
+          <p>Python application using OpenCV (cv2), Haar Cascade classifiers, Eye Aspect Ratio (EAR) calculation, and an audio alert system.</p>
+        </div>
 
-      <div class="project-grid">
-        <article class="card">
-          <img src="images/project1.jpg" alt="Screenshot of Library Management System web interface" class="card-img" />
-          <div class="card-body">
-            <h3>Library Management System</h3>
-            <p>
-              A full-stack web application integrated with a MySQL database for tracking book inventory, borrower records, and return schedules.
-            </p>
-            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="card-link">View Repository →</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <img src="images/project2.jpg" alt="Screenshot of Drowsiness Detector prototype" class="card-img" />
-          <div class="card-body">
-            <h3>Driver Drowsiness Detector</h3>
-            <p>
-              A web-based safety prototype using Haar Cascade Classifiers and facial landmark detection to compute Eye Aspect Ratio (EAR) alerts.
-            </p>
-            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="card-link">View Repository →</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <img src="images/project3.jpg" alt="Screenshot of Harvest Logbook backend system" class="card-img" />
-          <div class="card-body">
-            <h3>Harvest Logbook System</h3>
-            <p>
-              A structured web platform modeled with normalized entity-relationship schemas to record and monitor agricultural harvest data.
-            </p>
-            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="card-link">View Repository →</a>
-          </div>
-        </article>
+        <div class="about-card">
+          <h3>Personal Portfolio (IT 110)</h3>
+          <p>Responsive personal portfolio website built with semantic HTML5, CSS3, and JavaScript, version-controlled on GitHub and deployed on Vercel.</p>
+        </div>
       </div>
     </section>
 
-    <!-- CONTACT SECTION -->
     <section id="contact" class="section">
-      <h2>Contact</h2>
-      <p>GMAIL:Carl justinrosasina@gmail.com</p>
-      <p>CONTACT #:091234567</p>
+      <h2>Contact Me</h2>
+      <p>Feel free to reach out regarding web development projects, academic collaborations, or internships.</p>
 
-      <div class="contact-wrapper">
-        <form id="contact-form" class="contact-form" novalidate>
-          <div class="form-group">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" placeholder="Your full name" required />
-          </div>
+      <form id="contact-form" class="contact-form" novalidate>
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Your name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="your.email@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn primary">Send Message</button>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Carl Justin Ocon. All rights reserved.</p>
+  </footer>
+</body>
+</html>
