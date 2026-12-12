@@ -5,12 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Personal portfolio website of Carl Justin Ocon BSIT Student" />
   <title>Carl Justin Ocon | Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="images/carl-justin-ocon-logo.svg" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <header class="navbar">
     <a href="#home" class="logo" aria-label="Carl Justin Ocon - Portfolio">
-      <span class="logo-mark">CJ</span>
+      <span class="logo-mark" aria-hidden="true">
+        <img src="images/carl-justin-ocon-logo.svg" alt="" />
+      </span>
       <span>Carl Justin Ocon</span>
     </a>
     <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
@@ -114,7 +117,7 @@
       </div>
       <div class="certificates-grid">
         <article class="certificate-card">
-          <button class="certificate-preview" type="button" aria-label="Open HTML certificate">
+          <button class="certificate-preview" type="button" data-certificate aria-label="Open HTML certificate">
             <img src="images/html-certificate.png" alt="Introduction to HTML course certificate" />
             <span class="view-icon">View</span>
           </button>
@@ -125,7 +128,7 @@
           </div>
         </article>
         <article class="certificate-card">
-          <button class="certificate-preview" type="button" aria-label="Open CSS certificate">
+          <button class="certificate-preview" type="button" data-certificate aria-label="Open CSS certificate">
             <img src="images/css-certificate.png" alt="Introduction to CSS course certificate" />
             <span class="view-icon">View</span>
           </button>
@@ -136,7 +139,7 @@
           </div>
         </article>
         <article class="certificate-card">
-          <button class="certificate-preview" type="button" aria-label="Open JavaScript certificate">
+          <button class="certificate-preview" type="button" data-certificate aria-label="Open JavaScript certificate">
             <img src="images/javascript-certificate.png" alt="Introduction to JavaScript course certificate" />
             <span class="view-icon">View</span>
           </button>
@@ -183,8 +186,12 @@
   <!-- Project Screenshot Lightbox -->
   <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Enlarged project screenshot">
     <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close image preview">×</button>
-    <img id="lightbox-img" class="lightbox-img" src="" alt="" />
-    <p id="lightbox-caption" class="lightbox-caption"></p>
+    <button id="lightbox-prev" class="lightbox-nav lightbox-prev" type="button" aria-label="Previous certificate">‹</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+    <button id="lightbox-next" class="lightbox-nav lightbox-next" type="button" aria-label="Next certificate">›</button>
   </div>
 
   <script src="js/script.js"></script>

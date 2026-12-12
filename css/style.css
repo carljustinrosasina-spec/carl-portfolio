@@ -72,11 +72,14 @@ body.light-mode .navbar { background: rgba(245, 247, 251, 0.86); }
   display: grid;
   place-items: center;
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-two));
-  color: white;
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
+  overflow: hidden;
+  background: #11182b;
   box-shadow: 0 8px 25px rgba(139, 92, 246, 0.28);
+}
+.logo-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .nav-links { display: flex; align-items: center; gap: 1.7rem; }
 .nav-links a {
@@ -417,6 +420,13 @@ body.light-mode .navbar { background: rgba(245, 247, 251, 0.86); }
   backdrop-filter: blur(12px);
 }
 .lightbox.open { display: grid; }
+.lightbox-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
 .lightbox-img {
   max-width: min(1100px, 92vw);
   max-height: 78vh;
@@ -441,6 +451,30 @@ body.light-mode .navbar { background: rgba(245, 247, 251, 0.86); }
   line-height: 1;
   cursor: pointer;
 }
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 52px;
+  height: 52px;
+  transform: translateY(-50%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 2.2rem;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.lightbox-nav:hover {
+  background: rgba(139, 92, 246, 0.8);
+  transform: translateY(-50%) scale(1.05);
+}
+.lightbox-prev { left: 2rem; }
+.lightbox-next { right: 2rem; }
+.lightbox-nav:disabled { display: none; }
 
 @media (max-width: 980px) {
   .hero { gap: 2.5rem; }

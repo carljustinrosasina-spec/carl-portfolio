@@ -79,27 +79,63 @@ document.addEventListener("DOMContentLoaded", () => {
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxCaption = document.getElementById("lightbox-caption");
   const lightboxClose = document.getElementById("lightbox-close");
+  const lightboxPrev = document.getElementById("lightbox-prev");
+  const lightboxNext = document.getElementById("lightbox-next");
   const previewImages = document.querySelectorAll(".project-img, .certificate-preview");
+  let activePreviewList = [];
+  let activePreviewIndex = 0;
+
+  const showPreview = (preview) => {
+    if (!lightbox || !lightboxImg || !lightboxCaption) return;
+    const img = preview.tagName === "IMG" ? preview : preview.querySelector("img");
+    if (!img) return;
+
+    activePreviewIndex = activePreviewList.indexOf(preview);
+    lightboxImg.src = img.currentSrc || img.src;
+    lightboxImg.alt = img.alt;
+    lightboxCaption.textContent = img.alt;
+    lightbox.classList.add("open");
+    lightbox.setAttribute("aria-hidden", "false");
+  };
+
+  const showAdjacentPreview = (offset) => {
+    if (activePreviewList.length < 2) return;
+    activePreviewIndex = (activePreviewIndex + offset + activePreviewList.length) % activePreviewList.length;
+    showPreview(activePreviewList[activePreviewIndex]);
+  };
 
   const closeLightbox = () => {
     if (!lightbox || !lightboxImg) return;
     lightbox.classList.remove("open");
     lightbox.setAttribute("aria-hidden", "true");
     lightboxImg.src = "";
+    activePreviewList = [];
+    activePreviewIndex = 0;
   };
 
   previewImages.forEach((preview) => {
     preview.addEventListener("click", () => {
-      if (!lightbox || !lightboxImg || !lightboxCaption) return;
-      const img = preview.tagName === "IMG" ? preview : preview.querySelector("img");
-      if (!img) return;
-      lightboxImg.src = img.currentSrc || img.src;
-      lightboxImg.alt = img.alt;
-      lightboxCaption.textContent = img.alt;
-      lightbox.classList.add("open");
-      lightbox.setAttribute("aria-hidden", "false");
+      const isCertificate = preview.hasAttribute("data-certificate");
+      activePreviewList = Array.from(
+        isCertificate
+          ? document.querySelectorAll(".certificate-preview")
+          : document.querySelectorAll(".project-img")
+      );
+      showPreview(preview);
+
+      const showNavigation = isCertificate && activePreviewList.length > 1;
+      if (lightboxPrev) lightboxPrev.disabled = !showNavigation;
+      if (lightboxNext) lightboxNext.disabled = !showNavigation;
     });
   });
+
+  if (lightboxPrev) {
+    lightboxPrev.addEventListener("click", () => showAdjacentPreview(-1));
+  }
+
+  if (lightboxNext) {
+    lightboxNext.addEventListener("click", () => showAdjacentPreview(1));
+  }
 
   if (lightboxClose) {
     lightboxClose.addEventListener("click", closeLightbox);
@@ -116,6 +152,12 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && lightbox && lightbox.classList.contains("open")) {
       closeLightbox();
+    }
+    if (lightbox && lightbox.classList.contains("open") && e.key === "ArrowLeft") {
+      showAdjacentPreview(-1);
+    }
+    if (lightbox && lightbox.classList.contains("open") && e.key === "ArrowRight") {
+      showAdjacentPreview(1);
     }
   });
 });
