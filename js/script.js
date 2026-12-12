@@ -74,12 +74,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Project Screenshot Lightbox
+  // Image Preview Lightbox
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxCaption = document.getElementById("lightbox-caption");
   const lightboxClose = document.getElementById("lightbox-close");
-  const projectImages = document.querySelectorAll(".project-img");
+  const previewImages = document.querySelectorAll(".project-img, .certificate-preview");
 
   const closeLightbox = () => {
     if (!lightbox || !lightboxImg) return;
@@ -88,9 +88,11 @@ document.addEventListener("DOMContentLoaded", () => {
     lightboxImg.src = "";
   };
 
-  projectImages.forEach((img) => {
-    img.addEventListener("click", () => {
+  previewImages.forEach((preview) => {
+    preview.addEventListener("click", () => {
       if (!lightbox || !lightboxImg || !lightboxCaption) return;
+      const img = preview.tagName === "IMG" ? preview : preview.querySelector("img");
+      if (!img) return;
       lightboxImg.src = img.currentSrc || img.src;
       lightboxImg.alt = img.alt;
       lightboxCaption.textContent = img.alt;

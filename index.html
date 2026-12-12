@@ -9,96 +9,168 @@
 </head>
 <body>
   <header class="navbar">
-    <a href="#home" class="logo">Carl Justin Ocon</a>
+    <a href="#home" class="logo" aria-label="Carl Justin Ocon - Portfolio">
+      <span class="logo-mark">CJ</span>
+      <span>Carl Justin Ocon</span>
+    </a>
     <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     <nav id="nav-links" class="nav-links">
       <a href="#home">Home</a>
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
+      <a href="#certificates">Certificates</a>
       <a href="#contact">Contact</a>
-      <button id="theme-toggle" class="theme-toggle" type="button">Light Mode</button>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch color theme">Light Mode</button>
     </nav>
   </header>
 
   <main>
     <section id="home" class="section hero">
-      <div>
-        <p class="eyebrow">BSIT • Caraga State University</p>
-        <h1>Hi, I'm Carl Justin Ocon</h1>
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> BSIT • Caraga State University</p>
+        <h1>Designing solutions through <span>code.</span></h1>
         <p class="subtitle">
-          BS Information Technology student at Caraga State University building responsive web applications, relational database systems, and computer vision tools.
+          I’m Carl Justin Ocon, an IT student building responsive web applications, relational database systems, and practical computer vision tools.
         </p>
         <div class="hero-actions">
           <a href="#projects" class="btn primary">View Projects</a>
           <a href="#contact" class="btn secondary">Contact Me</a>
         </div>
+        <div class="hero-stats" aria-label="Portfolio highlights">
+          <div><strong>3+</strong><span>Projects</span></div>
+          <div><strong>3</strong><span>Certificates</span></div>
+          <div><strong>IT</strong><span>Student</span></div>
+        </div>
       </div>
       <div class="hero-image">
         <img src="images/shiii.jpg" alt="Portrait of Carl Justin Ocon" />
+        <div class="hero-badge"><span>Just call</span><strong>My name</strong></div>
       </div>
     </section>
 
-    <section id="about" class="section">
-      <h2>About Me</h2>
-      <p class="subtitle">
-        Focused on clean front-end engineering, structured database design, and practical software solutions.
-      </p>
+    <section id="about" class="section section-block">
+      <div class="section-heading">
+        <p class="section-kicker">About me</p>
+        <h2>Curious by nature.<br />Driven by <span>technology.</span></h2>
+      </div>
       <div class="about-grid">
         <div class="about-card">
+          <span class="card-number">01</span>
           <h3>Education</h3>
           <p>Bachelor of Science in Information Technology (BSIT), College of Computing and Information Sciences (CCIS), Caraga State University.</p>
         </div>
         <div class="about-card">
+          <span class="card-number">02</span>
           <h3>Web & Database</h3>
           <p>HTML5, CSS3, Vanilla JavaScript, MySQL, Entity-Relationship modeling, Git, GitHub, and continuous deployment with Vercel.</p>
         </div>
         <div class="about-card">
+          <span class="card-number">03</span>
           <h3>Computer Vision & C</h3>
           <p>Python with OpenCV (cv2), Haar Cascades, Eye Aspect Ratio (EAR) drowsiness detection, and C programming.</p>
         </div>
       </div>
     </section>
 
-    <section id="projects" class="section">
-      <h2>Projects</h2>
-      <div class="about-grid">
-        <div class="about-card">
+    <section id="projects" class="section section-block">
+      <div class="section-heading">
+        <p class="section-kicker">Selected work</p>
+        <h2>Featured <span>projects.</span></h2>
+      </div>
+      <div class="projects-grid">
+        <article class="project-card">
           <img class="project-img" src="images/Harvest Logbook.png" alt="Harvest Logbook web application screenshot" />
-          <h3>Harvest Logbook</h3>
-          <p>Group web application project featuring an Entity-Relationship Diagram (ERD) and MySQL relational database backend for tracking harvest records.</p>
-        </div>
+          <div class="project-content">
+            <div class="project-tags"><span>Web App</span><span>MySQL</span></div>
+            <h3>Harvest Logbook</h3>
+            <p>Group web application featuring an ERD and MySQL relational database for tracking harvest records.</p>
+          </div>
+        </article>
 
-        <div class="about-card">
+        <article class="project-card">
           <img class="project-img" src="images/drowsinessdetector.png" alt="Driver Drowsiness Detector Python application screenshot" />
-          <h3>Driver Drowsiness Detector</h3>
-          <p>Python application using OpenCV (cv2), Haar Cascade classifiers, Eye Aspect Ratio (EAR) calculation, and an audio alert system.</p>
-        </div>
+          <div class="project-content">
+            <div class="project-tags"><span>Python</span><span>OpenCV</span></div>
+            <h3>Driver Drowsiness Detector</h3>
+            <p>Computer vision application using Haar Cascades, EAR calculation, and real-time audio alerts.</p>
+          </div>
+        </article>
 
-        <div class="about-card">
+        <article class="project-card">
           <img class="project-img" src="images/cardo.jpg" alt="Personal Portfolio website screenshot" />
-          <h3>Personal Portfolio</h3>
-          <p>Responsive personal portfolio website built with semantic HTML5, CSS3, and JavaScript, version-controlled on GitHub and deployed on Vercel.</p>
-        </div>
+          <div class="project-content">
+            <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+            <h3>Personal Portfolio</h3>
+            <p>Responsive portfolio built with semantic HTML, modern CSS, JavaScript, GitHub, and Vercel.</p>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section id="contact" class="section">
-      <h2>Contact Me</h2>
-      <p class="subtitle">Send a message directly using the form below.</p>
-    <form id="contact-form" class="contact-form" action="https://formspree.io/f/xrpkpolp" method="POST">
-        <div class="form-group">
-          <label for="name">Name</label>
-          <input id="name" name="name" type="text" required placeholder="Your name" />
-        </div>
-        <div class="form-group">
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" required placeholder="you@example.com" />
+    <section id="certificates" class="section section-block">
+      <div class="section-heading">
+        <p class="section-kicker">Achievements</p>
+        <h2>Course <span>certificates.</span></h2>
+      </div>
+      <div class="certificates-grid">
+        <article class="certificate-card">
+          <button class="certificate-preview" type="button" aria-label="Open HTML certificate">
+            <img src="images/html-certificate.png" alt="Introduction to HTML course certificate" />
+            <span class="view-icon">View</span>
+          </button>
+          <div class="certificate-content">
+            <p>Sololearn • 30 Sep 2026</p>
+            <h3>Introduction to HTML</h3>
+            <span>CC-OD1GGVNF</span>
+          </div>
+        </article>
+        <article class="certificate-card">
+          <button class="certificate-preview" type="button" aria-label="Open CSS certificate">
+            <img src="images/css-certificate.png" alt="Introduction to CSS course certificate" />
+            <span class="view-icon">View</span>
+          </button>
+          <div class="certificate-content">
+            <p>Sololearn • 01 Oct 2026</p>
+            <h3>Introduction to CSS</h3>
+            <span>CC-ZHK5RLAE</span>
+          </div>
+        </article>
+        <article class="certificate-card">
+          <button class="certificate-preview" type="button" aria-label="Open JavaScript certificate">
+            <img src="images/javascript-certificate.png" alt="Introduction to JavaScript course certificate" />
+            <span class="view-icon">View</span>
+          </button>
+          <div class="certificate-content">
+            <p>Sololearn • 05 Oct 2026</p>
+            <h3>Introduction to JavaScript</h3>
+            <span>CC-JEONU8B4</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-block contact-section">
+      <div class="contact-copy">
+        <p class="section-kicker">Get in touch</p>
+        <h2>Let’s create something <span>great.</span></h2>
+        <p>Have a project, opportunity, or just want to connect? Send me a message.</p>
+      </div>
+      <form id="contact-form" class="contact-form" action="https://formspree.io/f/xrpkpolp" method="POST">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" required placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required placeholder="you@example.com" />
+          </div>
         </div>
         <div class="form-group">
           <label for="message">Message</label>
-          <textarea id="message" name="message" rows="4" required placeholder="Write your message..."></textarea>
+          <textarea id="message" name="message" rows="5" required placeholder="Tell me about your project..."></textarea>
         </div>
-        <button type="submit" class="btn primary">Send Message</button>
+        <button type="submit" class="btn primary">Send Message <span aria-hidden="true">→</span></button>
         <p id="form-status" class="form-status" aria-live="polite"></p>
       </form>
     </section>
